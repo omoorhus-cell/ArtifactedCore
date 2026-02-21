@@ -1,0 +1,44 @@
+name: ArtifactedCore
+version: '1.0'
+main: org.tekkabyte.artifactedCore.ArtifactedCore
+api-version: '1.21'
+softdepend: [Skript, Relics]
+commands:
+  balance:
+    description: Check your current balance.
+    usage: /balance [player]
+    aliases: [bal]
+  baltop:
+    description: Show top player balances.
+    usage: /baltop [page]
+    aliases: [topbal]
+  eco:
+    description: Admin economy commands.
+    usage: /eco <set|reset|add|remove> <player> [amount]
+    permission: artifactedcore.admin
+    aliases: [economy]
+  removecore:
+    description: Remove a player's placed core.
+    usage: /removecore <player>
+    permission: artifactedcore.admin
+  reloadinv:
+    description: Reload a player's expected permanent inventory.
+    usage: /reloadinv [player]
+    permission: artifactedcore.admin
+    aliases: [fixinv, syncinv]
+  clearplacedblocks:
+    description: Clear all tracked player-placed blocks except flags.
+    usage: /clearplacedblocks
+    permission: artifactedcore.admin
+    aliases: [clearplaced]
+  devmode:
+    description: Toggle developer mode (bypass gameplay restrictions).
+    usage: /devmode [on|off|toggle|status] [player]
+    permission: artifactedcore.admin
+  coregui:
+    description: Open your core GUI.
+    usage: /coregui
+
+permissions:
+  artifactedcore.admin:
+    default: op

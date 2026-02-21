@@ -1,0 +1,90 @@
+package org.tekkabyte.artifactedCore.gui;
+
+import net.kyori.adventure.text.format.TextDecoration;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.InventoryHolder;
+import org.bukkit.inventory.ItemFlag;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.PotionMeta;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
+import org.tekkabyte.artifactedCore.util.TextStyles;
+
+import java.util.List;
+
+public final class GuiUtil {
+    public static final String PREVIOUS_BUTTON_NAME = "&#F92524&lRETURN";
+    public static final List<String> PREVIOUS_BUTTON_LORE = List.of(" ", "&#F92524ℹ&f Click to return to previous page");
+
+    private GuiUtil() {}
+
+    public static ItemStack button(Material mat, String mmName, String mmLore) {
+        return button(mat, mmName, List.of(mmLore));
+    }
+
+    public static ItemStack button(Material mat, String displayName, List<String> loreLines) {
+        return ItemBuilder.of(mat)
+                .displayName(displayName)
+                .lore(loreLines)
+                .build();
+    }
+
+    public static ItemStack backButton(String titleColor, String loreColor) {
+        return ItemBuilder.of(Material.TIPPED_ARROW)
+                .displayName(PREVIOUS_BUTTON_NAME)
+                .lore(PREVIOUS_BUTTON_LORE)
+                .editMeta(rawMeta -> {
+                    if (rawMeta instanceof PotionMeta meta) {
+                        meta.addCustomEffect(new PotionEffect(PotionEffectType.INSTANT_HEALTH, 1, 0), true);
+                        meta.addItemFlags(ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+                    }
+                })
+                .build();
+    }
+
+    public static Inventory createGuiInventory(InventoryHolder holder, int size, String mmTitle) {
+        Inventory inv = Bukkit.createInventory(holder, size, noItalic(mmTitle));
+        fillAllWithGrayPanes(inv);
+        return inv;
+    }
+
+    public static ItemStack grayPane() {
+        return pane(Material.GRAY_STAINED_GLASS_PANE);
+    }
+
+    public static ItemStack limePane() {
+        return pane(Material.LIME_STAINED_GLASS_PANE);
+    }
+
+    public static ItemStack yellowPane() {
+        return pane(Material.YELLOW_STAINED_GLASS_PANE);
+    }
+
+    public static ItemStack pane(Material material) {
+        return ItemBuilder.of(material)
+                .hideTooltip()
+                .build();
+    }
+
+    public static void fillAllWithGrayPanes(Inventory inv) {
+        ItemStack pane = grayPane();
+        for (int i = 0; i < inv.getSize(); i++) {
+            inv.setItem(i, pane);
+        }
+    }
+
+    public static boolean isFillerPane(ItemStack item) {
+        if (item == null) return false;
+        return item.getType() == Material.GRAY_STAINED_GLASS_PANE
+                || item.getType() == Material.RED_STAINED_GLASS_PANE
+                || item.getType() == Material.ORANGE_STAINED_GLASS_PANE
+                || item.getType() == Material.LIME_STAINED_GLASS_PANE
+                || item.getType() == Material.YELLOW_STAINED_GLASS_PANE;
+    }
+
+    private static net.kyori.adventure.text.Component noItalic(String input) {
+        return TextStyles.component(input).decoration(TextDecoration.ITALIC, false);
+    }
+}
