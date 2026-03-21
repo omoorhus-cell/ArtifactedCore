@@ -1,0 +1,433 @@
+name: ArtifactedCore
+version: '1.0'
+main: org.tekkabyte.artifactedCore.ArtifactedCore
+api-version: '1.21'
+softdepend: [Skript, Relics, Teams]
+commands:
+  balance:
+    description: Check your current balance.
+    usage: /balance [player]
+    aliases: [bal]
+  baltop:
+    description: Show top player balances.
+    usage: /baltop [page]
+    aliases: [topbal]
+  leveltop:
+    description: Show top player prestige and level standings.
+    usage: /leveltop [page]
+    aliases: [prestigetop, ptop, ltop]
+  cores:
+    description: Core admin settings.
+    usage: /cores pickupcores <on|off|toggle|status>
+    permission: artifactedcore.admin
+  eco:
+    description: Admin economy commands.
+    usage: /eco <set|reset|add|remove> <player> [amount]
+    permission: artifactedcore.admin
+    aliases: [economy]
+  removecore:
+    description: Remove a player's placed core.
+    usage: /removecore <player>
+    permission: artifactedcore.admin
+  reloadinv:
+    description: Reload a player's expected permanent inventory.
+    usage: /reloadinv [player]
+    permission: artifactedcore.admin
+    aliases: [fixinv, syncinv]
+  clearplacedblocks:
+    description: Clear all tracked player-placed blocks except flags.
+    usage: /clearplacedblocks
+    permission: artifactedcore.admin
+    aliases: [clearplaced]
+  shop:
+    description: Open the shop GUI.
+    usage: /shop
+    permission: artifactedcore.command.shop
+  items:
+    description: Open the admin item catalog GUI.
+    usage: /items
+    permission: artifactedcore.items
+  enderchest:
+    description: Open your ender chest GUI.
+    usage: /enderchest
+    permission: artifactedcore.command.enderchest
+    aliases: [ec]
+  devmode:
+    description: Toggle developer mode (bypass gameplay restrictions).
+    usage: /devmode [on|off|toggle|status] [player]
+    permission: artifactedcore.admin
+  multiplier:
+    description: Manage the timed global income multiplier.
+    usage: /multiplier <status|activate|deactivate>
+    permission: artifactedcore.multiplier.status
+    aliases: [globalmultiplier]
+  setcorelevel:
+    description: Set a player's core level (clamped to their current cap).
+    usage: /setcorelevel <player> <level>
+    permission: artifactedcore.admin
+  setprestige:
+    description: Set a player's prestige level.
+    usage: /setprestige <player> <prestige>
+    permission: artifactedcore.admin
+  setprestigepoints:
+    description: Set a player's prestige points.
+    usage: /setprestigepoints <player> <points>
+    permission: artifactedcore.admin
+  resetplayerdata:
+    description: Fully reset a player's saved data (requires confirmation).
+    usage: /resetplayerdata <player>
+    permission: artifactedcore.admin
+    aliases: [wipedata, playerreset]
+  coregui:
+    description: Open your core GUI.
+    usage: /coregui
+
+permissions:
+  artifactedcore.admin:
+    default: op
+  artifactedcore.pdc:
+    default: op
+  artifactedcore.multiplier.status:
+    default: true
+  artifactedcore.command.shop:
+    default: true
+  artifactedcore.items:
+    default: op
+  artifactedcore.command.enderchest:
+    default: true
+  core.customize:
+    default: op
+  core.customize.flag:
+    default: op
+  core.customize.flag.aura.open:
+    default: op
+  core.customize.player:
+    default: op
+  core.customize.player.death.open:
+    default: op
+  core.customize.player.trim.open:
+    default: op
+  core.customize.flag.color:
+    default: op
+    children:
+      core.customize.flag.color.white: true
+      core.customize.flag.color.light_gray: true
+      core.customize.flag.color.gray: true
+      core.customize.flag.color.black: true
+      core.customize.flag.color.brown: true
+      core.customize.flag.color.red: true
+      core.customize.flag.color.orange: true
+      core.customize.flag.color.yellow: true
+      core.customize.flag.color.lime: true
+      core.customize.flag.color.green: true
+      core.customize.flag.color.cyan: true
+      core.customize.flag.color.light_blue: true
+      core.customize.flag.color.blue: true
+      core.customize.flag.color.purple: true
+      core.customize.flag.color.magenta: true
+      core.customize.flag.color.pink: true
+  core.customize.flag.color.white:
+    default: op
+  core.customize.flag.color.light_gray:
+    default: op
+  core.customize.flag.color.gray:
+    default: op
+  core.customize.flag.color.black:
+    default: op
+  core.customize.flag.color.brown:
+    default: op
+  core.customize.flag.color.red:
+    default: op
+  core.customize.flag.color.orange:
+    default: op
+  core.customize.flag.color.yellow:
+    default: op
+  core.customize.flag.color.lime:
+    default: op
+  core.customize.flag.color.green:
+    default: op
+  core.customize.flag.color.cyan:
+    default: op
+  core.customize.flag.color.light_blue:
+    default: op
+  core.customize.flag.color.blue:
+    default: op
+  core.customize.flag.color.purple:
+    default: op
+  core.customize.flag.color.magenta:
+    default: op
+  core.customize.flag.color.pink:
+    default: op
+  core.customize.flag.pattern:
+    default: op
+    children:
+      core.customize.flag.pattern.border: true
+      core.customize.flag.pattern.circle: true
+      core.customize.flag.pattern.rhombus: true
+      core.customize.flag.pattern.stripe_center: true
+      core.customize.flag.pattern.stripe_middle: true
+      core.customize.flag.pattern.straight_cross: true
+      core.customize.flag.pattern.cross: true
+      core.customize.flag.pattern.triangle_top: true
+      core.customize.flag.pattern.triangle_bottom: true
+      core.customize.flag.pattern.triangles_top: true
+      core.customize.flag.pattern.triangles_bottom: true
+      core.customize.flag.pattern.half_horizontal: true
+      core.customize.flag.pattern.half_horizontal_bottom: true
+      core.customize.flag.pattern.half_vertical: true
+      core.customize.flag.pattern.half_vertical_right: true
+      core.customize.flag.pattern.gradient: true
+      core.customize.flag.pattern.gradient_up: true
+      core.customize.flag.pattern.bricks: true
+      core.customize.flag.pattern.curly_border: true
+      core.customize.flag.pattern.diagonal_left: true
+      core.customize.flag.pattern.diagonal_right: true
+      core.customize.flag.pattern.diagonal_up_left: true
+      core.customize.flag.pattern.diagonal_up_right: true
+      core.customize.flag.pattern.small_stripes: true
+      core.customize.flag.pattern.square_bottom_left: true
+      core.customize.flag.pattern.square_bottom_right: true
+      core.customize.flag.pattern.square_top_left: true
+      core.customize.flag.pattern.square_top_right: true
+      core.customize.flag.pattern.stripe_bottom: true
+      core.customize.flag.pattern.stripe_downleft: true
+      core.customize.flag.pattern.stripe_downright: true
+      core.customize.flag.pattern.stripe_left: true
+      core.customize.flag.pattern.stripe_right: true
+      core.customize.flag.pattern.stripe_top: true
+  core.customize.flag.pattern.specials:
+    default: op
+    children:
+      core.customize.flag.pattern.specials.creeper: true
+      core.customize.flag.pattern.specials.flower: true
+      core.customize.flag.pattern.specials.globe: true
+      core.customize.flag.pattern.specials.mojang: true
+      core.customize.flag.pattern.specials.piglin: true
+      core.customize.flag.pattern.specials.skull: true
+      core.customize.flag.pattern.specials.flow: true
+      core.customize.flag.pattern.specials.guster: true
+  core.customize.flag.pattern.border:
+    default: op
+  core.customize.flag.pattern.circle:
+    default: op
+  core.customize.flag.pattern.rhombus:
+    default: op
+  core.customize.flag.pattern.stripe_center:
+    default: op
+  core.customize.flag.pattern.stripe_middle:
+    default: op
+  core.customize.flag.pattern.straight_cross:
+    default: op
+  core.customize.flag.pattern.cross:
+    default: op
+  core.customize.flag.pattern.triangle_top:
+    default: op
+  core.customize.flag.pattern.triangle_bottom:
+    default: op
+  core.customize.flag.pattern.triangles_top:
+    default: op
+  core.customize.flag.pattern.triangles_bottom:
+    default: op
+  core.customize.flag.pattern.half_horizontal:
+    default: op
+  core.customize.flag.pattern.half_horizontal_bottom:
+    default: op
+  core.customize.flag.pattern.half_vertical:
+    default: op
+  core.customize.flag.pattern.half_vertical_right:
+    default: op
+  core.customize.flag.pattern.gradient:
+    default: op
+  core.customize.flag.pattern.gradient_up:
+    default: op
+  core.customize.flag.pattern.bricks:
+    default: op
+  core.customize.flag.pattern.curly_border:
+    default: op
+  core.customize.flag.pattern.diagonal_left:
+    default: op
+  core.customize.flag.pattern.diagonal_right:
+    default: op
+  core.customize.flag.pattern.diagonal_up_left:
+    default: op
+  core.customize.flag.pattern.diagonal_up_right:
+    default: op
+  core.customize.flag.pattern.small_stripes:
+    default: op
+  core.customize.flag.pattern.square_bottom_left:
+    default: op
+  core.customize.flag.pattern.square_bottom_right:
+    default: op
+  core.customize.flag.pattern.square_top_left:
+    default: op
+  core.customize.flag.pattern.square_top_right:
+    default: op
+  core.customize.flag.pattern.stripe_bottom:
+    default: op
+  core.customize.flag.pattern.stripe_downleft:
+    default: op
+  core.customize.flag.pattern.stripe_downright:
+    default: op
+  core.customize.flag.pattern.stripe_left:
+    default: op
+  core.customize.flag.pattern.stripe_right:
+    default: op
+  core.customize.flag.pattern.stripe_top:
+    default: op
+  core.customize.flag.pattern.specials.creeper:
+    default: op
+  core.customize.flag.pattern.specials.flower:
+    default: op
+  core.customize.flag.pattern.specials.globe:
+    default: op
+  core.customize.flag.pattern.specials.mojang:
+    default: op
+  core.customize.flag.pattern.specials.piglin:
+    default: op
+  core.customize.flag.pattern.specials.skull:
+    default: op
+  core.customize.flag.pattern.specials.flow:
+    default: op
+  core.customize.flag.pattern.specials.guster:
+    default: op
+  core.customize.flag.aura.type:
+    default: op
+    children:
+      core.customize.flag.aura.type.helix: true
+      core.customize.flag.aura.type.bloom: true
+      core.customize.flag.aura.type.crown: true
+  core.customize.flag.aura.type.helix:
+    default: op
+  core.customize.flag.aura.type.bloom:
+    default: op
+  core.customize.flag.aura.type.crown:
+    default: op
+  core.customize.flag.aura.color:
+    default: op
+    children:
+      core.customize.flag.aura.color.white: true
+      core.customize.flag.aura.color.light_gray: true
+      core.customize.flag.aura.color.gray: true
+      core.customize.flag.aura.color.black: true
+      core.customize.flag.aura.color.brown: true
+      core.customize.flag.aura.color.red: true
+      core.customize.flag.aura.color.orange: true
+      core.customize.flag.aura.color.yellow: true
+      core.customize.flag.aura.color.lime: true
+      core.customize.flag.aura.color.green: true
+      core.customize.flag.aura.color.cyan: true
+      core.customize.flag.aura.color.light_blue: true
+      core.customize.flag.aura.color.blue: true
+      core.customize.flag.aura.color.purple: true
+      core.customize.flag.aura.color.magenta: true
+      core.customize.flag.aura.color.pink: true
+  core.customize.flag.aura.color.white:
+    default: op
+  core.customize.flag.aura.color.light_gray:
+    default: op
+  core.customize.flag.aura.color.gray:
+    default: op
+  core.customize.flag.aura.color.black:
+    default: op
+  core.customize.flag.aura.color.brown:
+    default: op
+  core.customize.flag.aura.color.red:
+    default: op
+  core.customize.flag.aura.color.orange:
+    default: op
+  core.customize.flag.aura.color.yellow:
+    default: op
+  core.customize.flag.aura.color.lime:
+    default: op
+  core.customize.flag.aura.color.green:
+    default: op
+  core.customize.flag.aura.color.cyan:
+    default: op
+  core.customize.flag.aura.color.light_blue:
+    default: op
+  core.customize.flag.aura.color.blue:
+    default: op
+  core.customize.flag.aura.color.purple:
+    default: op
+  core.customize.flag.aura.color.magenta:
+    default: op
+  core.customize.flag.aura.color.pink:
+    default: op
+  core.customize.kill.celestial_burst:
+    default: op
+  core.customize.kill.lightning_strike:
+    default: op
+  core.customize.kill.soul_flare:
+    default: op
+  core.customize.kill.void_bloom:
+    default: op
+  core.customize.kill.dragon_breath:
+    default: op
+  core.customize.kill.solar_flare:
+    default: op
+  core.customize.death.totem_requiem:
+    default: op
+  core.customize.death.ash_cloud:
+    default: op
+  core.customize.death.frost_nova:
+    default: op
+  core.customize.death.shadow_collapse:
+    default: op
+  core.customize.death.heartfall:
+    default: op
+  core.customize.death.starfall:
+    default: op
+  core.customize.trim.pattern.sentry:
+    default: op
+  core.customize.trim.pattern.dune:
+    default: op
+  core.customize.trim.pattern.coast:
+    default: op
+  core.customize.trim.pattern.wild:
+    default: op
+  core.customize.trim.pattern.ward:
+    default: op
+  core.customize.trim.pattern.eye:
+    default: op
+  core.customize.trim.pattern.vex:
+    default: op
+  core.customize.trim.pattern.tide:
+    default: op
+  core.customize.trim.pattern.snout:
+    default: op
+  core.customize.trim.pattern.rib:
+    default: op
+  core.customize.trim.pattern.spire:
+    default: op
+  core.customize.trim.pattern.wayfinder:
+    default: op
+  core.customize.trim.pattern.shaper:
+    default: op
+  core.customize.trim.pattern.silence:
+    default: op
+  core.customize.trim.pattern.raiser:
+    default: op
+  core.customize.trim.pattern.host:
+    default: op
+  core.customize.trim.pattern.flow:
+    default: op
+  core.customize.trim.pattern.bolt:
+    default: op
+  core.customize.trim.material.iron:
+    default: op
+  core.customize.trim.material.gold:
+    default: op
+  core.customize.trim.material.diamond:
+    default: op
+  core.customize.trim.material.emerald:
+    default: op
+  core.customize.trim.material.redstone:
+    default: op
+  core.customize.trim.material.lapis:
+    default: op
+  core.customize.trim.material.quartz:
+    default: op
+  core.customize.trim.material.amethyst:
+    default: op
+  core.customize.trim.material.netherite:
+    default: op
